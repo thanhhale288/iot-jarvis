@@ -1,5 +1,20 @@
 # Jarvis-on-Desk
 
+**An LLM voice assistant that drives an Otto biped robot and reads desk sensors.** Talk to it in Vietnamese: it answers by voice, reads temperature and humidity, switches the light, and moves the robot (nod, turn, step forward).
+
+```
+Host (Python): speech-to-text -> LLM tool calling (DeepSeek or local Qwen via Ollama) -> router -> text-to-speech
+   | newline-delimited JSON (docs/PROTOCOL.md)
+   |-- Arduino Uno: DHT11, light and soil sensors, relay, pump, LCD
+   `-- ESP32: Otto 4-servo gaits, TFT emotion face
+```
+
+- Works without hardware: mock boards return sample sensor data and acknowledge robot motions, so the whole pipeline can be tested on a laptop.
+- Stack: Python, Arduino / ESP32 (C++), DeepSeek, Ollama (Qwen), offline STT/TTS.
+- IoT course project at National Economics University, team of 4. I built most of the software and firmware: the speech and LLM tool-calling pipeline, the JSON protocol and router, and the ESP32 servo firmware.
+
+---
+
 Đồ án IoT — Otto + cảm biến bàn + LLM (DeepSeek / Ollama Qwen).
 
 **Hợp đồng JSON:** [`docs/PROTOCOL.md`](docs/PROTOCOL.md)  
@@ -76,8 +91,8 @@ Checklist đầy đủ: [`last-task.md`](last-task.md).
 
 | | Giá trị demo |
 |--|-------------|
-| SSID hotspot | `halekeke` (pass trong `wifi_config.h` local — không commit) |
-| IP ESP32 | `192.168.15.165` → `.env` `ESP32_URL=http://192.168.15.165` |
+| SSID / pass hotspot | ghi trong `esp32/otto_motion/wifi_config.h` local (không commit) |
+| IP ESP32 | xem Serial Monitor khi ESP32 nối Wi-Fi → `.env` `ESP32_URL=http://<ip-esp32>` |
 | `UNO_PORT` | `/dev/cu.usbserial-2110` (đổi nếu ngược) |
 | `ESP32_PORT` | `/dev/cu.usbserial-2120` |
 
